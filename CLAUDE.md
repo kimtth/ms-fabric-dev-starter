@@ -24,6 +24,10 @@ az account get-access-token --resource https://api.fabric.microsoft.com
 - Use `notebookutils` for Fabric-specific notebook operations; preserve `mssparkutils` only for existing backward-compatible code
 - Never hardcode secrets — use Key Vault or environment variables
 - For SDK verification, use the `microsoft-code-reference` skill
+- For architecture and workload-selection tasks, use `.agents/agents/FabricSolutionArchitect.agent.md`
+- For review, release readiness, and quality gates, use `.agents/agents/FabricQualityReviewer.agent.md`
+- For release engineering, Fabric ALM, CI/CD, Git integration, deployment pipelines, and Variable Libraries, use `.agents/agents/FabricReleaseEngineer.agent.md` and `.agents/skills/fabric-alm-cicd/SKILL.md`
+- For Fabric Data Agent design, governance, examples, and evaluation, use `.agents/skills/fabric-data-agent/SKILL.md`
 
 ## Reference
 

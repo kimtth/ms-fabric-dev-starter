@@ -68,6 +68,8 @@ All skills are under `.agents/skills/`. Each has a `SKILL.md` with YAML frontmat
 | `fabric-core` | Topology, auth scopes, REST API, workspace/item resolution, pagination, LRO, throttling, OneLake |
 | `fabric-lakehouse` | Lakehouse design, Delta tables, schemas, shortcuts, security, V-Order, PySpark, medallion |
 | `fabric-api-discovery` | Fabric MCP Server tools, API specs, item definitions, developer vs consumer patterns |
+| `fabric-alm-cicd` | Git integration, deployment pipelines, Variable Libraries, REST/fabric-cicd automation, release validation |
+| `fabric-data-agent` | Fabric Data Agent design, source routing, instructions, example queries, evaluation, governance |
 | `microsoft-code-reference` | Verify Microsoft SDK methods, packages, and parameter signatures against official docs |
 
 ### Endpoint Skills (from [microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric) v0.3.1)
@@ -102,6 +104,9 @@ All skills are under `.agents/skills/`. Each has a `SKILL.md` with YAML frontmat
 | Agent | Scope |
 |-------|-------|
 | `FabricDataEngineer` | Cross-workload orchestration: medallion, ETL/ELT, migration, data quality |
+| `FabricSolutionArchitect` | Cross-workload architecture, workload selection, trade-offs, governance, ALM strategy |
+| `FabricReleaseEngineer` | Release engineering across Git integration, deployment pipelines, Variable Libraries, CI/CD gates |
+| `FabricQualityReviewer` | Fabric code, definition, agent, skill, and release-readiness review |
 | `FabricAdmin` | Capacity, governance, security, cost |
 | `FabricAppDev` | Application development with Fabric |
 | `FabricMigrationEngineer` | Migration planning for Synapse, Databricks, and HDInsight to Fabric |
@@ -112,6 +117,8 @@ All skills are under `.agents/skills/`. Each has a `SKILL.md` with YAML frontmat
 |------|---------|
 | `COMMON-CORE.md` | Fabric topology, auth, scopes, REST API patterns, pagination, LRO, throttling |
 | `COMMON-CLI.md` | CLI recipes (`az rest`, pagination handling, job execution) |
+| `FABRIC-ALM-CORE.md` | Fabric Git integration, deployment pipelines, Variable Libraries, CI/CD validation, rollback |
+| `FABRIC-DATA-AGENT-CORE.md` | Fabric Data Agent source selection, instructions, examples, evaluation, governance, ALM |
 | `ITEM-DEFINITIONS-CORE.md` | Item definition envelope, create/update/export/import |
 | `SPARK-AUTHORING-CORE.md` | Spark/Livy/Delta table patterns |
 | `SPARK-CONSUMPTION-CORE.md` | Spark read/query and Livy consumption patterns |
@@ -154,6 +161,18 @@ Base URL: `https://api.fabric.microsoft.com/v1/`
 | fabric-cicd | `pip install fabric-cicd` | CI/CD automation |
 | Fabric Pro-Dev MCP | `npm install -g fabric-pro-dev-mcp-server` | Local MCP server for API discovery |
 
+## Added Agent Workflows
+
+This starter now includes additional web-researched agent patterns from Microsoft Fabric ALM guidance, Fabric Data Agent guidance, VS Code Copilot customization docs, and the community `awesome-copilot` pattern of separating agents, skills, prompts, and review workflows.
+
+| Workflow | Entry Point | Use For |
+|----------|-------------|---------|
+| Fabric release plan | `.agents/prompts/plan-fabric-release.prompt.md` | Git integration, deployment pipelines, Variable Libraries, CI/CD gates |
+| Data Agent design | `.agents/prompts/design-data-agent.prompt.md` | Governed conversational analytics over Fabric sources |
+| Fabric quality review | `.agents/prompts/review-fabric-solution.prompt.md` | Review code, item definitions, agents/skills, and release readiness |
+
+These prompts route into `.agents/skills/fabric-alm-cicd/`, `.agents/skills/fabric-data-agent/`, and `.agents/agents/FabricQualityReviewer.agent.md` so common tasks can be invoked without restating the full workflow each time.
+
 ## References
 
 | Topic | URL |
@@ -167,5 +186,10 @@ Base URL: `https://api.fabric.microsoft.com/v1/`
 | Eventhouse / KQL | https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database |
 | Semantic Models | https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand |
 | Data Agents | https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent |
+| Fabric CI/CD | https://learn.microsoft.com/en-us/fabric/cicd/cicd-overview |
+| Fabric Git Integration | https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration |
+| Fabric Deployment Pipelines | https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines |
+| Fabric Variable Libraries | https://learn.microsoft.com/en-us/fabric/cicd/variable-library/variable-library-overview |
 | skills-for-fabric | https://github.com/microsoft/skills-for-fabric |
+| Awesome Copilot customizations | https://github.com/github/awesome-copilot |
 

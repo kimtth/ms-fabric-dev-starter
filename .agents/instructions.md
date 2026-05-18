@@ -18,11 +18,16 @@ Content flows one way: **Agents → Skills → Common**
 │   ├── FabricDataEngineer.agent.md  # Medallion, ETL/ELT, migration, data quality
 │   ├── FabricAdmin.agent.md         # Capacity, governance, security, cost
 │   ├── FabricAppDev.agent.md        # Application development with Fabric
-│   └── FabricMigrationEngineer.agent.md # Synapse, Databricks, HDInsight migrations
+│   ├── FabricMigrationEngineer.agent.md # Synapse, Databricks, HDInsight migrations
+│   ├── FabricSolutionArchitect.agent.md # Cross-workload architecture and ALM strategy
+│   ├── FabricReleaseEngineer.agent.md # Release engineering, CI/CD, deployment gates
+│   └── FabricQualityReviewer.agent.md # Fabric release readiness and quality review
 ├── skills/                        # Endpoint-specific skills
 │   ├── fabric-core/               # Platform: topology, auth, REST API, pagination, LRO
 │   ├── fabric-lakehouse/          # Lakehouse: schemas, shortcuts, security, PySpark
 │   ├── fabric-api-discovery/      # MCP tools, API specs, schema discovery
+│   ├── fabric-alm-cicd/           # Git integration, deployment pipelines, Variable Libraries, CI/CD
+│   ├── fabric-data-agent/         # Fabric Data Agent design, governance, examples, evaluation
 │   ├── microsoft-code-reference/  # SDK/API verification against official docs
 │   ├── spark-authoring-cli/       # Spark / Data Engineering workflows
 │   ├── spark-consumption-cli/     # Interactive Lakehouse table analysis
@@ -50,6 +55,8 @@ Content flows one way: **Agents → Skills → Common**
 ├── common/                        # Shared reference foundations
 │   ├── COMMON-CORE.md             # Fabric topology, auth, scopes, REST API, pagination, LRO
 │   ├── COMMON-CLI.md              # CLI recipes (az rest, pagination, job execution)
+│   ├── FABRIC-ALM-CORE.md         # Git integration, deployment pipelines, Variable Libraries, CI/CD
+│   ├── FABRIC-DATA-AGENT-CORE.md  # Fabric Data Agent design, governance, evaluation, ALM
 │   ├── ITEM-DEFINITIONS-CORE.md   # Item definition envelope, create/update/export
 │   ├── SPARK-AUTHORING-CORE.md    # Spark/Livy/Delta table patterns
 │   ├── SPARK-CONSUMPTION-CORE.md  # Spark read/query patterns
@@ -71,6 +78,8 @@ Content flows one way: **Agents → Skills → Common**
 - **Single endpoint + single persona** → use/extend a **Skill**
 - **Crosses 2+ workload endpoints** → use/extend an **Agent**
 - **Shared API behaviour** → reference a **Common** doc
+- **Lifecycle/configuration across workspaces** → use `fabric-alm-cicd`
+- **Conversational analytics artifact** → use `fabric-data-agent`
 
 ## Routing Rules
 
@@ -82,6 +91,7 @@ Content flows one way: **Agents → Skills → Common**
 6. **Verify SDK calls** — when generating Microsoft SDK code, use the `microsoft-code-reference` skill to confirm method names, package names, and parameter signatures.
 7. **Use correct auth scopes** — never guess a token audience. Refer to the scope table in `fabric-core` skill or `common/COMMON-CORE.md`.
 8. **Handle pagination, LRO, and throttling** in all generated API code. Never assume a single-page response.
+9. **Protect official skills** — treat `microsoft/skills-for-fabric` as the ground truth for any skill name that exists upstream. Do not overwrite, rename, or locally reinterpret official skill content. Put starter-specific additions in distinct custom skills, agents, prompts, or common references, and delegate to the official skill where appropriate.
 
 ### Skill Routing Table
 
@@ -90,6 +100,8 @@ Content flows one way: **Agents → Skills → Common**
 | Platform fundamentals, auth, REST API | `fabric-core` |
 | Lakehouse design, Delta, PySpark | `fabric-lakehouse` |
 | MCP tools, API specs, item schemas | `fabric-api-discovery` |
+| Fabric ALM, Git integration, deployment pipelines, Variable Libraries, CI/CD | `fabric-alm-cicd` |
+| Fabric Data Agent design, instructions, examples, governance, evaluation | `fabric-data-agent` |
 | SDK/API verification | `microsoft-code-reference` |
 | Spark notebooks, Data Engineering | `spark-authoring-cli` |
 | Interactive Spark analysis | `spark-consumption-cli` |
@@ -114,6 +126,9 @@ Content flows one way: **Agents → Skills → Common**
 | HDInsight migration | `hdinsight-migration` |
 | Bronze/Silver/Gold architecture | `e2e-medallion-architecture` |
 | Cross-workload orchestration | Agent: `FabricDataEngineer` |
+| Architecture, workload selection, trade-offs, ALM strategy | Agent: `FabricSolutionArchitect` |
+| Release engineering, deployment automation, CI/CD gates | Agent: `FabricReleaseEngineer` |
+| Review, release readiness, quality gates | Agent: `FabricQualityReviewer` |
 | Governance, capacity, security | Agent: `FabricAdmin` |
 | App development with Fabric | Agent: `FabricAppDev` |
 | Workload migration planning | Agent: `FabricMigrationEngineer` |
@@ -148,6 +163,8 @@ az account get-access-token --resource https://kusto.kusto.windows.net
 - Paginate all list API calls using `continuationToken`
 - Use `notebookutils` for Fabric-specific notebook operations; preserve `mssparkutils` only for existing backward-compatible code
 - Log `x-ms-request-id` from API responses for troubleshooting
+- Use Fabric Git integration, deployment pipelines, and Variable Libraries for promoted dev/test/prod solutions when available
+- Treat Fabric Data Agents as governed read-only analytics artifacts; validate source selection, generated queries, and Purview/RLS/CLS behavior
 
 ### Avoid
 
@@ -156,6 +173,8 @@ az account get-access-token --resource https://kusto.kusto.windows.net
 - Assuming all T-SQL features work in Warehouse (check surface area)
 - Using `https://datalake.azure.net/` for OneLake (use `https://storage.azure.com/.default`)
 - Tight polling loops without backoff
+- Unpaired deployment pipeline items that create duplicates instead of overwriting intended targets
+- Data Agent instructions that attempt to bypass governance or perform write operations
 
 ## Key References
 
@@ -170,3 +189,7 @@ az account get-access-token --resource https://kusto.kusto.windows.net
 | Eventhouse / KQL | https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database |
 | Semantic Models | https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand |
 | Data Agents | https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent |
+| Fabric CI/CD | https://learn.microsoft.com/en-us/fabric/cicd/cicd-overview |
+| Fabric Git integration | https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration |
+| Fabric deployment pipelines | https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines |
+| Variable Libraries | https://learn.microsoft.com/en-us/fabric/cicd/variable-library/variable-library-overview |
